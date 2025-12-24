@@ -273,19 +273,6 @@ The implementation has been validated across multiple scenarios:
 
 5. **Real-time Logging**: Provides protocol debugging insights; logs written immediately rather than buffered.
 
-### Trade-offs
-
-- **Complexity vs. Completeness**: Excludes congestion control and flow control to focus on reliability mechanisms
-- **Performance vs. Clarity**: Thread synchronization overhead traded for cleaner code separation
-- **Robustness vs. Simplicity**: Error handling for unexpected states included but not exhaustively tested
-
-## Known Limitations
-
-- Does not implement congestion control (window size is fixed)
-- Does not implement flow control (receiver doesn't advertise window)
-- Assumes in-order segment delivery at network layer (no reordering handling)
-- Performance degrades significantly when loss/corruption probabilities = 1.0
-- Requires `max_win` as multiple of MSS (1000 bytes)
 
 ## File Structure
 
@@ -306,23 +293,6 @@ The implementation has been validated across multiple scenarios:
 - Python Socket Programming: Python standard library `socket`, `threading`, `queue` modules
 - IEEE 802.3 CRC specification
 
-## Future Enhancements
-
-Potential extensions for production use:
-
-- Implement TCP-friendly congestion control (AIMD algorithm)
-- Add receiver-side flow control with window advertisements
-- Support for bidirectional communication
-- Optimize retransmission backoff strategies
-- Add performance metrics (throughput, latency, loss recovery time)
-- Implement path MTU discovery
-- Add support for jumbo frames
-
 ## Author
 
 **Syed Azim**  
-UNSW Sydney - Computer Science Student
-
----
-
-**Note**: This is an educational implementation designed to demonstrate fundamental transport layer protocols. Not intended for production use.
