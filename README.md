@@ -292,7 +292,3 @@ The implementation has been validated across multiple scenarios:
 - CRC-16 Implementation: https://www.askpython.com/python/examples/crc-16-bit-manual-calculation
 - Python Socket Programming: Python standard library `socket`, `threading`, `queue` modules
 - IEEE 802.3 CRC specification
-
-## Author
-
-**Syed Azim**  
